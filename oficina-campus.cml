@@ -3,6 +3,7 @@ Domain OficinaCampus {
   Subdomain Relacionamento
   Subdomain Recursos
   Subdomain Conteudo
+  Subdomain Operacao
 }
 
 ContextMap {
@@ -10,6 +11,7 @@ ContextMap {
   contains Relacionamento
   contains Recursos
   contains Conteudo
+  contains Operacao
 }
 
 // Contexto Catalogo: metadados de Controle achatados para leitura conceitual.
@@ -319,6 +321,86 @@ BoundedContext Conteudo {
         @Comunicado obter(String id);
         List<@Comunicado> listar();
         void salvar(@Comunicado agregado);
+      }
+    }
+  }
+}
+
+// Contexto Operacao: metadados de Controle achatados para leitura conceitual.
+BoundedContext Operacao {
+  Aggregate TarefaOrganizacao {
+    Entity TarefaOrganizacao {
+      aggregateRoot
+      String id
+      String titulo
+      String instrucoes nullable
+      String responsavel nullable
+      String situacao
+      String estado
+      long versao
+      Date criadoEm
+      Date atualizadoEm
+      Repository TarefaOrganizacaoRepository {
+        @TarefaOrganizacao obter(String id);
+        List<@TarefaOrganizacao> listar();
+        void salvar(@TarefaOrganizacao agregado);
+      }
+    }
+  }
+  Aggregate ProcedimentoOperacional {
+    Entity ProcedimentoOperacional {
+      aggregateRoot
+      String id
+      String titulo
+      String finalidade nullable
+      String passos
+      String situacao
+      String estado
+      long versao
+      Date criadoEm
+      Date atualizadoEm
+      Repository ProcedimentoOperacionalRepository {
+        @ProcedimentoOperacional obter(String id);
+        List<@ProcedimentoOperacional> listar();
+        void salvar(@ProcedimentoOperacional agregado);
+      }
+    }
+  }
+  Aggregate TrilhaEstudo {
+    Entity TrilhaEstudo {
+      aggregateRoot
+      String id
+      String titulo
+      String objetivo nullable
+      String etapas
+      String situacao
+      String estado
+      long versao
+      Date criadoEm
+      Date atualizadoEm
+      Repository TrilhaEstudoRepository {
+        @TrilhaEstudo obter(String id);
+        List<@TrilhaEstudo> listar();
+        void salvar(@TrilhaEstudo agregado);
+      }
+    }
+  }
+  Aggregate OcorrenciaOperacional {
+    Entity OcorrenciaOperacional {
+      aggregateRoot
+      String id
+      String titulo
+      String descricao
+      String local nullable
+      String situacao
+      String estado
+      long versao
+      Date criadoEm
+      Date atualizadoEm
+      Repository OcorrenciaOperacionalRepository {
+        @OcorrenciaOperacional obter(String id);
+        List<@OcorrenciaOperacional> listar();
+        void salvar(@OcorrenciaOperacional agregado);
       }
     }
   }

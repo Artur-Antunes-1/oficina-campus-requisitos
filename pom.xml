@@ -11,6 +11,7 @@
     <module>dominio-relacionamento</module>
     <module>dominio-recursos</module>
     <module>dominio-conteudo</module>
+    <module>dominio-operacao</module>
     <module>aplicacao</module>
     <module>infraestrutura</module>
     <module>apresentacao-frontend</module>

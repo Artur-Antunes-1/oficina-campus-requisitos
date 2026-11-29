@@ -1,0 +1,260 @@
+[
+  {
+    "id": "tarefas",
+    "title": "Tarefas",
+    "singular": "tarefa",
+    "owner": 5,
+    "group": "Operação",
+    "summary": "Pequenos passos para organizar boas experiências.",
+    "fields": [
+      {
+        "key": "titulo",
+        "label": "Título",
+        "kind": "text",
+        "min": 3,
+        "max": 100,
+        "required": true,
+        "options": [],
+        "hint": ""
+      },
+      {
+        "key": "instrucoes",
+        "label": "Instruções",
+        "kind": "textarea",
+        "min": 0,
+        "max": 1000,
+        "required": false,
+        "options": [],
+        "hint": ""
+      },
+      {
+        "key": "responsavel",
+        "label": "Responsável declarado",
+        "kind": "text",
+        "min": 0,
+        "max": 100,
+        "required": false,
+        "options": [],
+        "hint": ""
+      },
+      {
+        "key": "situacao",
+        "label": "Situação",
+        "kind": "select",
+        "min": 1,
+        "max": 100,
+        "required": true,
+        "options": [
+          "Pendente",
+          "Em andamento",
+          "Concluída"
+        ],
+        "hint": ""
+      }
+    ],
+    "seeds": [
+      {
+        "titulo": "Revisar os materiais de apresentação",
+        "instrucoes": "Conferir os textos e links antes do encontro.",
+        "responsavel": "Equipe de organização",
+        "situacao": "Em andamento"
+      }
+    ],
+    "story": "Como organizadora, quero manter tarefas e sua situação manual para acompanhar o trabalho da equipe.",
+    "activity": "Organizar a realização",
+    "policy": "operacao"
+  },
+  {
+    "id": "procedimentos",
+    "title": "Procedimentos",
+    "singular": "procedimento",
+    "owner": 5,
+    "group": "Operação",
+    "summary": "Conhecimento operacional acessível à equipe.",
+    "fields": [
+      {
+        "key": "titulo",
+        "label": "Título",
+        "kind": "text",
+        "min": 3,
+        "max": 100,
+        "required": true,
+        "options": [],
+        "hint": ""
+      },
+      {
+        "key": "finalidade",
+        "label": "Finalidade",
+        "kind": "textarea",
+        "min": 0,
+        "max": 300,
+        "required": false,
+        "options": [],
+        "hint": ""
+      },
+      {
+        "key": "passos",
+        "label": "Passos",
+        "kind": "textarea",
+        "min": 1,
+        "max": 2000,
+        "required": true,
+        "options": [],
+        "hint": ""
+      },
+      {
+        "key": "situacao",
+        "label": "Situação",
+        "kind": "select",
+        "min": 1,
+        "max": 100,
+        "required": true,
+        "options": [
+          "Rascunho",
+          "Disponível"
+        ],
+        "hint": ""
+      }
+    ],
+    "seeds": [
+      {
+        "titulo": "Preparar o ambiente da oficina",
+        "finalidade": "Ajudar a equipe no início das atividades.",
+        "passos": "Conferir materiais.\nOrganizar o espaço.\nRevisar as orientações com a equipe.",
+        "situacao": "Disponível"
+      }
+    ],
+    "story": "Como organizadora, quero manter procedimentos textuais para documentar orientações operacionais.",
+    "activity": "Organizar a realização",
+    "policy": "operacao"
+  },
+  {
+    "id": "trilhas",
+    "title": "Trilhas de estudo",
+    "singular": "trilha de estudo",
+    "owner": 5,
+    "group": "Operação",
+    "summary": "Sequências temáticas descritas em texto.",
+    "fields": [
+      {
+        "key": "titulo",
+        "label": "Título",
+        "kind": "text",
+        "min": 3,
+        "max": 100,
+        "required": true,
+        "options": [],
+        "hint": ""
+      },
+      {
+        "key": "objetivo",
+        "label": "Objetivo",
+        "kind": "textarea",
+        "min": 0,
+        "max": 300,
+        "required": false,
+        "options": [],
+        "hint": ""
+      },
+      {
+        "key": "etapas",
+        "label": "Etapas",
+        "kind": "textarea",
+        "min": 1,
+        "max": 2000,
+        "required": true,
+        "options": [],
+        "hint": ""
+      },
+      {
+        "key": "situacao",
+        "label": "Situação",
+        "kind": "select",
+        "min": 1,
+        "max": 100,
+        "required": true,
+        "options": [
+          "Rascunho",
+          "Disponível"
+        ],
+        "hint": ""
+      }
+    ],
+    "seeds": [
+      {
+        "titulo": "Primeiros passos em dados",
+        "objetivo": "Conhecer fundamentos de análise e comunicação.",
+        "etapas": "Explorar uma tabela.\nFazer perguntas.\nEscolher um gráfico.\nContar uma história.",
+        "situacao": "Disponível"
+      }
+    ],
+    "story": "Como organizadora, quero manter trilhas temáticas textuais para estruturar sugestões de estudo.",
+    "activity": "Organizar a realização",
+    "policy": "operacao"
+  },
+  {
+    "id": "ocorrencias",
+    "title": "Ocorrências",
+    "singular": "ocorrência",
+    "owner": 5,
+    "group": "Operação",
+    "summary": "Registre problemas e acompanhe a situação manualmente.",
+    "fields": [
+      {
+        "key": "titulo",
+        "label": "Título",
+        "kind": "text",
+        "min": 3,
+        "max": 100,
+        "required": true,
+        "options": [],
+        "hint": ""
+      },
+      {
+        "key": "descricao",
+        "label": "Descrição",
+        "kind": "textarea",
+        "min": 1,
+        "max": 1000,
+        "required": true,
+        "options": [],
+        "hint": ""
+      },
+      {
+        "key": "local",
+        "label": "Local declarado",
+        "kind": "text",
+        "min": 0,
+        "max": 150,
+        "required": false,
+        "options": [],
+        "hint": ""
+      },
+      {
+        "key": "situacao",
+        "label": "Situação",
+        "kind": "select",
+        "min": 1,
+        "max": 100,
+        "required": true,
+        "options": [
+          "Aberta",
+          "Em atendimento",
+          "Resolvida"
+        ],
+        "hint": ""
+      }
+    ],
+    "seeds": [
+      {
+        "titulo": "Revisar iluminação da sala",
+        "descricao": "Uma das luminárias precisa ser verificada pela equipe.",
+        "local": "Sala Horizonte",
+        "situacao": "Aberta"
+      }
+    ],
+    "story": "Como organizadora, quero registrar ocorrências e sua situação para manter um histórico operacional.",
+    "activity": "Aprender e manter",
+    "policy": "operacao"
+  }
+]
