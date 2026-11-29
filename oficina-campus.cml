@@ -1,11 +1,13 @@
 Domain OficinaCampus {
   Subdomain Catalogo
   Subdomain Relacionamento
+  Subdomain Recursos
 }
 
 ContextMap {
   contains Catalogo
   contains Relacionamento
+  contains Recursos
 }
 
 // Contexto Catalogo: metadados de Controle achatados para leitura conceitual.
@@ -163,6 +165,82 @@ BoundedContext Relacionamento {
         @AvaliacaoExperiencia obter(String id);
         List<@AvaliacaoExperiencia> listar();
         void salvar(@AvaliacaoExperiencia agregado);
+      }
+    }
+  }
+}
+
+// Contexto Recursos: metadados de Controle achatados para leitura conceitual.
+BoundedContext Recursos {
+  Aggregate FichaEquipamento {
+    Entity FichaEquipamento {
+      aggregateRoot
+      String id
+      String nome
+      String tipo
+      String instrucoes nullable
+      String estado
+      long versao
+      Date criadoEm
+      Date atualizadoEm
+      Repository FichaEquipamentoRepository {
+        @FichaEquipamento obter(String id);
+        List<@FichaEquipamento> listar();
+        void salvar(@FichaEquipamento agregado);
+      }
+    }
+  }
+  Aggregate KitMateriais {
+    Entity KitMateriais {
+      aggregateRoot
+      String id
+      String nome
+      String finalidade nullable
+      List<String> componentes notEmpty
+      String estado
+      long versao
+      Date criadoEm
+      Date atualizadoEm
+      Repository KitMateriaisRepository {
+        @KitMateriais obter(String id);
+        List<@KitMateriais> listar();
+        void salvar(@KitMateriais agregado);
+      }
+    }
+  }
+  Aggregate RecursoAcessibilidade {
+    Entity RecursoAcessibilidade {
+      aggregateRoot
+      String id
+      String nome
+      String categoria
+      String orientacao
+      String estado
+      long versao
+      Date criadoEm
+      Date atualizadoEm
+      Repository RecursoAcessibilidadeRepository {
+        @RecursoAcessibilidade obter(String id);
+        List<@RecursoAcessibilidade> listar();
+        void salvar(@RecursoAcessibilidade agregado);
+      }
+    }
+  }
+  Aggregate InstituicaoParceira {
+    Entity InstituicaoParceira {
+      aggregateRoot
+      String id
+      String nome
+      String modalidade
+      String contato nullable
+      String estado
+      long versao
+      Date criadoEm
+      Date atualizadoEm
+      Repository InstituicaoParceiraRepository {
+        @InstituicaoParceira obter(String id);
+        List<@InstituicaoParceira> listar();
+        void salvar(@InstituicaoParceira agregado);
       }
     }
   }

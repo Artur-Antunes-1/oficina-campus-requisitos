@@ -119,3 +119,53 @@ Como equipe de relacionamento, quero registrar avaliações do portal para conhe
 | Nome opcional | Opcional. 2 a 100 caracteres. |
 
 O estado inicial é **ATIVO**. Depois de arquivada, continua disponível para consulta. Para editar, restaure a ficha; os dados são mantidos.
+
+## Recursos — Luca
+
+### Equipamentos (`equipamentos`)
+
+Como equipe de recursos, quero manter fichas de equipamentos para consultar suas características e instruções.
+
+| Campo | Regra |
+|---|---|
+| Nome | Obrigatório. 2 a 80 caracteres. |
+| Tipo | Obrigatório. Opções: Audiovisual, Informática, Ferramenta, Outro. |
+| Instruções de uso | Opcional. 0 a 500 caracteres. |
+
+O estado inicial é **ATIVO**. Depois de arquivada, continua disponível para consulta. Para editar, restaure a ficha; os dados são mantidos.
+
+### Kits de materiais (`kits`)
+
+Como equipe de recursos, quero manter modelos de kits para registrar os materiais necessários em uma lista textual.
+
+| Campo | Regra |
+|---|---|
+| Nome | Obrigatório. 2 a 80 caracteres. |
+| Finalidade | Opcional. 0 a 300 caracteres. |
+| Componentes | Obrigatório. Pelo menos um componente textual não vazio, até 100 caracteres por componente; preservar ordem. Sem vínculo com estoque. |
+
+O estado inicial é **ATIVO**. Depois de arquivada, continua disponível para consulta. Para editar, restaure a ficha; os dados são mantidos.
+
+### Acessibilidade (`acessibilidade`)
+
+Como equipe de recursos, quero registrar recursos de acessibilidade para orientar sua utilização.
+
+| Campo | Regra |
+|---|---|
+| Nome | Obrigatório. 2 a 80 caracteres. |
+| Categoria | Obrigatório. Opções: Visual, Auditiva, Mobilidade, Comunicação, Outra. |
+| Orientação de utilização | Obrigatório. 1 a 500 caracteres. |
+
+O estado inicial é **ATIVO**. Depois de arquivada, continua disponível para consulta. Para editar, restaure a ficha; os dados são mantidos.
+
+### Instituições parceiras (`parceiras`)
+
+Como equipe de recursos, quero manter fichas de instituições parceiras para consultar modalidades de apoio e contatos.
+
+| Campo | Regra |
+|---|---|
+| Nome | Obrigatório. 2 a 120 caracteres. |
+| Modalidade de apoio | Obrigatório. Opções: Divulgação, Cultural, Institucional. |
+| Informações de contato | Opcional. 0 a 300 caracteres. |
+
+O estado inicial é **ATIVO**. Depois de arquivada, continua disponível para consulta. Para editar, restaure a ficha; os dados são mantidos.

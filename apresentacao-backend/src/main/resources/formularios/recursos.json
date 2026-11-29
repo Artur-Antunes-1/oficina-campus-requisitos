@@ -1,0 +1,221 @@
+[
+  {
+    "id": "equipamentos",
+    "title": "Equipamentos",
+    "singular": "equipamento",
+    "owner": 3,
+    "group": "Recursos",
+    "summary": "Fichas descritivas para apoiar as oficinas.",
+    "fields": [
+      {
+        "key": "nome",
+        "label": "Nome",
+        "kind": "text",
+        "min": 2,
+        "max": 80,
+        "required": true,
+        "options": [],
+        "hint": ""
+      },
+      {
+        "key": "tipo",
+        "label": "Tipo",
+        "kind": "select",
+        "min": 1,
+        "max": 100,
+        "required": true,
+        "options": [
+          "Audiovisual",
+          "Informática",
+          "Ferramenta",
+          "Outro"
+        ],
+        "hint": ""
+      },
+      {
+        "key": "instrucoes",
+        "label": "Instruções de uso",
+        "kind": "textarea",
+        "min": 0,
+        "max": 500,
+        "required": false,
+        "options": [],
+        "hint": ""
+      }
+    ],
+    "seeds": [
+      {
+        "nome": "Projetor portátil",
+        "tipo": "Audiovisual",
+        "instrucoes": "Conectar o cabo HDMI antes de ligar."
+      }
+    ],
+    "story": "Como equipe de recursos, quero manter fichas de equipamentos para consultar suas características e instruções.",
+    "activity": "Preparar a base",
+    "policy": "padrao"
+  },
+  {
+    "id": "kits",
+    "title": "Kits de materiais",
+    "singular": "kit de materiais",
+    "owner": 3,
+    "group": "Recursos",
+    "summary": "Modelos de kits com componentes descritos livremente.",
+    "fields": [
+      {
+        "key": "nome",
+        "label": "Nome",
+        "kind": "text",
+        "min": 2,
+        "max": 80,
+        "required": true,
+        "options": [],
+        "hint": ""
+      },
+      {
+        "key": "finalidade",
+        "label": "Finalidade",
+        "kind": "textarea",
+        "min": 0,
+        "max": 300,
+        "required": false,
+        "options": [],
+        "hint": ""
+      },
+      {
+        "key": "componentes",
+        "label": "Componentes",
+        "kind": "list",
+        "min": 1,
+        "max": 100,
+        "required": true,
+        "options": [],
+        "hint": "Pelo menos um componente. Até 100 caracteres por descrição."
+      }
+    ],
+    "seeds": [
+      {
+        "nome": "Kit de prototipação",
+        "finalidade": "Apoiar atividades rápidas de ideação.",
+        "componentes": [
+          "Bloco de notas adesivas",
+          "Canetas coloridas",
+          "Folhas de papel A4"
+        ]
+      }
+    ],
+    "story": "Como equipe de recursos, quero manter modelos de kits para registrar os materiais necessários em uma lista textual.",
+    "activity": "Preparar a base",
+    "policy": "padrao"
+  },
+  {
+    "id": "acessibilidade",
+    "title": "Acessibilidade",
+    "singular": "recurso de acessibilidade",
+    "owner": 3,
+    "group": "Recursos",
+    "summary": "Orientações para experiências mais acessíveis.",
+    "fields": [
+      {
+        "key": "nome",
+        "label": "Nome",
+        "kind": "text",
+        "min": 2,
+        "max": 80,
+        "required": true,
+        "options": [],
+        "hint": ""
+      },
+      {
+        "key": "categoria",
+        "label": "Categoria",
+        "kind": "select",
+        "min": 1,
+        "max": 100,
+        "required": true,
+        "options": [
+          "Visual",
+          "Auditiva",
+          "Mobilidade",
+          "Comunicação",
+          "Outra"
+        ],
+        "hint": ""
+      },
+      {
+        "key": "orientacao",
+        "label": "Orientação de utilização",
+        "kind": "textarea",
+        "min": 1,
+        "max": 500,
+        "required": true,
+        "options": [],
+        "hint": ""
+      }
+    ],
+    "seeds": [
+      {
+        "nome": "Materiais com fonte ampliada",
+        "categoria": "Visual",
+        "orientacao": "Disponibilizar uma versão com fonte ampliada e alto contraste."
+      }
+    ],
+    "story": "Como equipe de recursos, quero registrar recursos de acessibilidade para orientar sua utilização.",
+    "activity": "Preparar a base",
+    "policy": "padrao"
+  },
+  {
+    "id": "parceiras",
+    "title": "Instituições parceiras",
+    "singular": "instituição parceira",
+    "owner": 3,
+    "group": "Recursos",
+    "summary": "Informações declaradas sobre parcerias.",
+    "fields": [
+      {
+        "key": "nome",
+        "label": "Nome",
+        "kind": "text",
+        "min": 2,
+        "max": 120,
+        "required": true,
+        "options": [],
+        "hint": ""
+      },
+      {
+        "key": "modalidade",
+        "label": "Modalidade de apoio",
+        "kind": "select",
+        "min": 1,
+        "max": 100,
+        "required": true,
+        "options": [
+          "Divulgação",
+          "Cultural",
+          "Institucional"
+        ],
+        "hint": ""
+      },
+      {
+        "key": "contato",
+        "label": "Informações de contato",
+        "kind": "textarea",
+        "min": 0,
+        "max": 300,
+        "required": false,
+        "options": [],
+        "hint": ""
+      }
+    ],
+    "seeds": [
+      {
+        "nome": "Coletivo Horizonte",
+        "modalidade": "Cultural",
+        "contato": "parcerias@example.com"
+      }
+    ],
+    "story": "Como equipe de recursos, quero manter fichas de instituições parceiras para consultar modalidades de apoio e contatos.",
+    "activity": "Preparar a base",
+    "policy": "padrao"
+  }
+]
