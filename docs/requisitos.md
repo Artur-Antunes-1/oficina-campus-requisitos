@@ -219,3 +219,57 @@ Como organizadora de conteúdo, quero publicar comunicados no mural para compart
 | Etiqueta informativa | Opcional. 0 a 40 caracteres. |
 
 Começa **OCULTO**. Publicação manual torna **VISÍVEL** no portal; ocultar remove dessa consulta. Arquivar preserva dados e bloqueia edição. Restaurar retorna **OCULTO**, exigindo nova publicação.
+
+## Operação — João Cláudio
+
+### Tarefas (`tarefas`)
+
+Como organizadora, quero manter tarefas e sua situação manual para acompanhar o trabalho da equipe.
+
+| Campo | Regra |
+|---|---|
+| Título | Obrigatório. 3 a 100 caracteres. |
+| Instruções | Opcional. 0 a 1000 caracteres. |
+| Responsável declarado | Opcional. 0 a 100 caracteres. |
+| Situação | Obrigatório. Opções: Pendente, Em andamento, Concluída. |
+
+Começa **ATIVO**. Arquivar preserva os dados; **a edição continua permitida enquanto arquivado**, sem mudar a situação de negócio. Restaurar retorna ativo e mantém a situação declarada.
+
+### Procedimentos (`procedimentos`)
+
+Como organizadora, quero manter procedimentos textuais para documentar orientações operacionais.
+
+| Campo | Regra |
+|---|---|
+| Título | Obrigatório. 3 a 100 caracteres. |
+| Finalidade | Opcional. 0 a 300 caracteres. |
+| Passos | Obrigatório. 1 a 2000 caracteres. |
+| Situação | Obrigatório. Opções: Rascunho, Disponível. |
+
+Começa **ATIVO**. Arquivar preserva os dados; **a edição continua permitida enquanto arquivado**, sem mudar a situação de negócio. Restaurar retorna ativo e mantém a situação declarada.
+
+### Trilhas de estudo (`trilhas`)
+
+Como organizadora, quero manter trilhas temáticas textuais para estruturar sugestões de estudo.
+
+| Campo | Regra |
+|---|---|
+| Título | Obrigatório. 3 a 100 caracteres. |
+| Objetivo | Opcional. 0 a 300 caracteres. |
+| Etapas | Obrigatório. 1 a 2000 caracteres. |
+| Situação | Obrigatório. Opções: Rascunho, Disponível. |
+
+Começa **ATIVO**. Arquivar preserva os dados; **a edição continua permitida enquanto arquivado**, sem mudar a situação de negócio. Restaurar retorna ativo e mantém a situação declarada.
+
+### Ocorrências (`ocorrencias`)
+
+Como organizadora, quero registrar ocorrências e sua situação para manter um histórico operacional.
+
+| Campo | Regra |
+|---|---|
+| Título | Obrigatório. 3 a 100 caracteres. |
+| Descrição | Obrigatório. 1 a 1000 caracteres. |
+| Local declarado | Opcional. 0 a 150 caracteres. |
+| Situação | Obrigatório. Opções: Aberta, Em atendimento, Resolvida. |
+
+Começa **ATIVO**. Arquivar preserva os dados; **a edição continua permitida enquanto arquivado**, sem mudar a situação de negócio. Restaurar retorna ativo e mantém a situação declarada.
