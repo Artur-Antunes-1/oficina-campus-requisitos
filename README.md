@@ -3,7 +3,7 @@
 Projeto de Requisitos de Software e FCCPD.
 
 Equipe: Artur Antunes, Ricardo, Luca, Victor e João Cláudio.
-Partes integradas nesta etapa: Catálogo, Relacionamento, Recursos (12 funcionalidades).
+Partes integradas nesta etapa: Catálogo, Relacionamento, Recursos, Conteúdo (16 funcionalidades).
 
 ## Executar
 

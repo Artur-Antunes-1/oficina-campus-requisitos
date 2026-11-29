@@ -2,12 +2,14 @@ Domain OficinaCampus {
   Subdomain Catalogo
   Subdomain Relacionamento
   Subdomain Recursos
+  Subdomain Conteudo
 }
 
 ContextMap {
   contains Catalogo
   contains Relacionamento
   contains Recursos
+  contains Conteudo
 }
 
 // Contexto Catalogo: metadados de Controle achatados para leitura conceitual.
@@ -241,6 +243,82 @@ BoundedContext Recursos {
         @InstituicaoParceira obter(String id);
         List<@InstituicaoParceira> listar();
         void salvar(@InstituicaoParceira agregado);
+      }
+    }
+  }
+}
+
+// Contexto Conteudo: metadados de Controle achatados para leitura conceitual.
+BoundedContext Conteudo {
+  Aggregate MaterialApoio {
+    Entity MaterialApoio {
+      aggregateRoot
+      String id
+      String titulo
+      String endereco
+      String descricao nullable
+      String estado
+      long versao
+      Date criadoEm
+      Date atualizadoEm
+      Repository MaterialApoioRepository {
+        @MaterialApoio obter(String id);
+        List<@MaterialApoio> listar();
+        void salvar(@MaterialApoio agregado);
+      }
+    }
+  }
+  Aggregate GuiaPreparacao {
+    Entity GuiaPreparacao {
+      aggregateRoot
+      String id
+      String titulo
+      String resumo nullable
+      String instrucoes
+      String estado
+      long versao
+      Date criadoEm
+      Date atualizadoEm
+      Repository GuiaPreparacaoRepository {
+        @GuiaPreparacao obter(String id);
+        List<@GuiaPreparacao> listar();
+        void salvar(@GuiaPreparacao agregado);
+      }
+    }
+  }
+  Aggregate PerguntaFrequente {
+    Entity PerguntaFrequente {
+      aggregateRoot
+      String id
+      String pergunta
+      String resposta
+      String assunto nullable
+      String estado
+      long versao
+      Date criadoEm
+      Date atualizadoEm
+      Repository PerguntaFrequenteRepository {
+        @PerguntaFrequente obter(String id);
+        List<@PerguntaFrequente> listar();
+        void salvar(@PerguntaFrequente agregado);
+      }
+    }
+  }
+  Aggregate Comunicado {
+    Entity Comunicado {
+      aggregateRoot
+      String id
+      String titulo
+      String mensagem
+      String etiqueta nullable
+      String estado
+      long versao
+      Date criadoEm
+      Date atualizadoEm
+      Repository ComunicadoRepository {
+        @Comunicado obter(String id);
+        List<@Comunicado> listar();
+        void salvar(@Comunicado agregado);
       }
     }
   }

@@ -1,0 +1,202 @@
+[
+  {
+    "id": "materiais",
+    "title": "Materiais de apoio",
+    "singular": "material de apoio",
+    "owner": 4,
+    "group": "Conteúdo",
+    "summary": "Links selecionados para continuar aprendendo.",
+    "fields": [
+      {
+        "key": "titulo",
+        "label": "Título",
+        "kind": "text",
+        "min": 3,
+        "max": 100,
+        "required": true,
+        "options": [],
+        "hint": ""
+      },
+      {
+        "key": "endereco",
+        "label": "Endereço do material",
+        "kind": "url",
+        "min": 1,
+        "max": 0,
+        "required": true,
+        "options": [],
+        "hint": "Informe uma URL HTTP ou HTTPS com host. O sistema não verifica a existência."
+      },
+      {
+        "key": "descricao",
+        "label": "Descrição",
+        "kind": "textarea",
+        "min": 0,
+        "max": 300,
+        "required": false,
+        "options": [],
+        "hint": ""
+      }
+    ],
+    "seeds": [
+      {
+        "titulo": "Documentação do Python",
+        "endereco": "https://docs.python.org/pt-br/3/",
+        "descricao": "Referência de linguagem e primeiros passos."
+      }
+    ],
+    "story": "Como organizadora de conteúdo, quero manter e publicar links de apoio para orientar a consulta da comunidade.",
+    "activity": "Orientar a comunidade",
+    "policy": "conteudo"
+  },
+  {
+    "id": "guias",
+    "title": "Guias de preparação",
+    "singular": "guia de preparação",
+    "owner": 4,
+    "group": "Conteúdo",
+    "summary": "Orientações claras antes de começar.",
+    "fields": [
+      {
+        "key": "titulo",
+        "label": "Título",
+        "kind": "text",
+        "min": 3,
+        "max": 100,
+        "required": true,
+        "options": [],
+        "hint": ""
+      },
+      {
+        "key": "resumo",
+        "label": "Resumo",
+        "kind": "textarea",
+        "min": 0,
+        "max": 200,
+        "required": false,
+        "options": [],
+        "hint": ""
+      },
+      {
+        "key": "instrucoes",
+        "label": "Instruções",
+        "kind": "textarea",
+        "min": 10,
+        "max": 4000,
+        "required": true,
+        "options": [],
+        "hint": ""
+      }
+    ],
+    "seeds": [
+      {
+        "titulo": "Prepare seu ambiente de estudo",
+        "resumo": "Um roteiro simples para começar.",
+        "instrucoes": "1. Escolha um lugar confortável.\n2. Separe seu material.\n3. Leia as orientações da proposta."
+      }
+    ],
+    "story": "Como organizadora de conteúdo, quero publicar guias de preparação para oferecer orientações textuais à comunidade.",
+    "activity": "Orientar a comunidade",
+    "policy": "conteudo"
+  },
+  {
+    "id": "faq",
+    "title": "Perguntas frequentes",
+    "singular": "pergunta frequente",
+    "owner": 4,
+    "group": "Conteúdo",
+    "summary": "Respostas que podem ajudar mais de uma pessoa.",
+    "fields": [
+      {
+        "key": "pergunta",
+        "label": "Pergunta",
+        "kind": "text",
+        "min": 5,
+        "max": 200,
+        "required": true,
+        "options": [],
+        "hint": ""
+      },
+      {
+        "key": "resposta",
+        "label": "Resposta",
+        "kind": "textarea",
+        "min": 5,
+        "max": 2000,
+        "required": true,
+        "options": [],
+        "hint": ""
+      },
+      {
+        "key": "assunto",
+        "label": "Assunto",
+        "kind": "text",
+        "min": 0,
+        "max": 50,
+        "required": false,
+        "options": [],
+        "hint": ""
+      }
+    ],
+    "seeds": [
+      {
+        "pergunta": "Manifestar interesse garante uma vaga?",
+        "resposta": "Não. O registro reúne preferências declaradas e não realiza inscrição.",
+        "assunto": "Interesses"
+      }
+    ],
+    "story": "Como organizadora de conteúdo, quero publicar perguntas frequentes para facilitar o acesso a respostas comuns.",
+    "activity": "Orientar a comunidade",
+    "policy": "conteudo"
+  },
+  {
+    "id": "comunicados",
+    "title": "Comunicados",
+    "singular": "comunicado",
+    "owner": 4,
+    "group": "Conteúdo",
+    "summary": "Um mural de informações para a comunidade.",
+    "fields": [
+      {
+        "key": "titulo",
+        "label": "Título",
+        "kind": "text",
+        "min": 3,
+        "max": 100,
+        "required": true,
+        "options": [],
+        "hint": ""
+      },
+      {
+        "key": "mensagem",
+        "label": "Mensagem",
+        "kind": "textarea",
+        "min": 10,
+        "max": 2000,
+        "required": true,
+        "options": [],
+        "hint": ""
+      },
+      {
+        "key": "etiqueta",
+        "label": "Etiqueta informativa",
+        "kind": "text",
+        "min": 0,
+        "max": 40,
+        "required": false,
+        "options": [],
+        "hint": ""
+      }
+    ],
+    "seeds": [
+      {
+        "titulo": "Bem-vindos ao Oficina Campus",
+        "mensagem": "Um espaço para reunir ideias, orientações e informações sobre oficinas acadêmicas.",
+        "etiqueta": "Novidades"
+      }
+    ],
+    "story": "Como organizadora de conteúdo, quero publicar comunicados no mural para compartilhar informações gerais.",
+    "activity": "Orientar a comunidade",
+    "policy": "conteudo"
+  }
+]

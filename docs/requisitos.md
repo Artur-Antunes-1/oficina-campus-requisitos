@@ -169,3 +169,53 @@ Como equipe de recursos, quero manter fichas de instituições parceiras para co
 | Informações de contato | Opcional. 0 a 300 caracteres. |
 
 O estado inicial é **ATIVO**. Depois de arquivada, continua disponível para consulta. Para editar, restaure a ficha; os dados são mantidos.
+
+## Conteúdo — Victor
+
+### Materiais de apoio (`materiais`)
+
+Como organizadora de conteúdo, quero manter e publicar links de apoio para orientar a consulta da comunidade.
+
+| Campo | Regra |
+|---|---|
+| Título | Obrigatório. 3 a 100 caracteres. |
+| Endereço do material | Obrigatório. Sem limite de comprimento definido na base. URL absoluta HTTP/HTTPS com host. |
+| Descrição | Opcional. 0 a 300 caracteres. |
+
+Começa **OCULTO**. Publicação manual torna **VISÍVEL** no portal; ocultar remove dessa consulta. Arquivar preserva dados e bloqueia edição. Restaurar retorna **OCULTO**, exigindo nova publicação.
+
+### Guias de preparação (`guias`)
+
+Como organizadora de conteúdo, quero publicar guias de preparação para oferecer orientações textuais à comunidade.
+
+| Campo | Regra |
+|---|---|
+| Título | Obrigatório. 3 a 100 caracteres. |
+| Resumo | Opcional. 0 a 200 caracteres. |
+| Instruções | Obrigatório. 10 a 4000 caracteres. |
+
+Começa **OCULTO**. Publicação manual torna **VISÍVEL** no portal; ocultar remove dessa consulta. Arquivar preserva dados e bloqueia edição. Restaurar retorna **OCULTO**, exigindo nova publicação.
+
+### Perguntas frequentes (`faq`)
+
+Como organizadora de conteúdo, quero publicar perguntas frequentes para facilitar o acesso a respostas comuns.
+
+| Campo | Regra |
+|---|---|
+| Pergunta | Obrigatório. 5 a 200 caracteres. |
+| Resposta | Obrigatório. 5 a 2000 caracteres. |
+| Assunto | Opcional. 0 a 50 caracteres. |
+
+Começa **OCULTO**. Publicação manual torna **VISÍVEL** no portal; ocultar remove dessa consulta. Arquivar preserva dados e bloqueia edição. Restaurar retorna **OCULTO**, exigindo nova publicação.
+
+### Comunicados (`comunicados`)
+
+Como organizadora de conteúdo, quero publicar comunicados no mural para compartilhar informações gerais.
+
+| Campo | Regra |
+|---|---|
+| Título | Obrigatório. 3 a 100 caracteres. |
+| Mensagem | Obrigatório. 10 a 2000 caracteres. |
+| Etiqueta informativa | Opcional. 0 a 40 caracteres. |
+
+Começa **OCULTO**. Publicação manual torna **VISÍVEL** no portal; ocultar remove dessa consulta. Arquivar preserva dados e bloqueia edição. Restaurar retorna **OCULTO**, exigindo nova publicação.
