@@ -8,6 +8,7 @@
     <module>pai</module>
     <module>dominio-compartilhado</module>
     <module>dominio-catalogo</module>
+    <module>dominio-relacionamento</module>
     <module>aplicacao</module>
     <module>infraestrutura</module>
     <module>apresentacao-frontend</module>

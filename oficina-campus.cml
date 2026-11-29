@@ -1,9 +1,11 @@
 Domain OficinaCampus {
   Subdomain Catalogo
+  Subdomain Relacionamento
 }
 
 ContextMap {
   contains Catalogo
+  contains Relacionamento
 }
 
 // Contexto Catalogo: metadados de Controle achatados para leitura conceitual.
@@ -81,6 +83,86 @@ BoundedContext Catalogo {
         @Espaco obter(String id);
         List<@Espaco> listar();
         void salvar(@Espaco agregado);
+      }
+    }
+  }
+}
+
+// Contexto Relacionamento: metadados de Controle achatados para leitura conceitual.
+BoundedContext Relacionamento {
+  Aggregate FichaParticipante {
+    Entity FichaParticipante {
+      aggregateRoot
+      String id
+      String nome
+      String contato
+      String area
+      String observacoes nullable
+      String estado
+      long versao
+      Date criadoEm
+      Date atualizadoEm
+      Repository FichaParticipanteRepository {
+        @FichaParticipante obter(String id);
+        List<@FichaParticipante> listar();
+        void salvar(@FichaParticipante agregado);
+      }
+    }
+  }
+  Aggregate SugestaoOficina {
+    Entity SugestaoOficina {
+      aggregateRoot
+      String id
+      String titulo
+      String descricao
+      String justificativa
+      String publico
+      String estado
+      long versao
+      Date criadoEm
+      Date atualizadoEm
+      Repository SugestaoOficinaRepository {
+        @SugestaoOficina obter(String id);
+        List<@SugestaoOficina> listar();
+        void salvar(@SugestaoOficina agregado);
+      }
+    }
+  }
+  Aggregate SolicitacaoAtendimento {
+    Entity SolicitacaoAtendimento {
+      aggregateRoot
+      String id
+      String assunto
+      String descricao
+      String categoria
+      String resposta nullable
+      String estado
+      long versao
+      Date criadoEm
+      Date atualizadoEm
+      Repository SolicitacaoAtendimentoRepository {
+        @SolicitacaoAtendimento obter(String id);
+        List<@SolicitacaoAtendimento> listar();
+        void salvar(@SolicitacaoAtendimento agregado);
+      }
+    }
+  }
+  Aggregate AvaliacaoExperiencia {
+    Entity AvaliacaoExperiencia {
+      aggregateRoot
+      String id
+      Integer nota
+      String aspecto
+      String comentario
+      String nome nullable
+      String estado
+      long versao
+      Date criadoEm
+      Date atualizadoEm
+      Repository AvaliacaoExperienciaRepository {
+        @AvaliacaoExperiencia obter(String id);
+        List<@AvaliacaoExperiencia> listar();
+        void salvar(@AvaliacaoExperiencia agregado);
       }
     }
   }
