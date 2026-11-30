@@ -45,6 +45,7 @@ fica em [oficina-campus.cml](oficina-campus.cml).
 | [Mapa de histórias](docs/mapa-historias.md) | Atividades e incrementos |
 | [Arquitetura](docs/arquitetura.md) | Módulos, DDD e padrões utilizados |
 | [API](docs/api.md) | Rotas e exemplos de requisições |
+| [FCCPD](docs/fccpd.md) | Concorrência e relação com a primeira entrega |
 | [Desenvolvimento e apoio de IA](docs/interacoes/desenvolvimento.md) | Registro solicitado no enunciado |
 
 ## Testes
