@@ -9,6 +9,11 @@
   <artifactId>oficina-campus-apresentacao-backend</artifactId>
   <dependencies>
     <dependency>
+      <groupId>org.apache.pdfbox</groupId>
+      <artifactId>pdfbox</artifactId>
+      <version>3.0.8</version>
+    </dependency>
+    <dependency>
       <groupId>br.edu.oficinacampus</groupId>
       <artifactId>oficina-campus-aplicacao</artifactId>
       <version>${project.version}</version>
@@ -36,6 +41,11 @@
     <dependency>
       <groupId>com.h2database</groupId>
       <artifactId>h2</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.postgresql</groupId>
+      <artifactId>postgresql</artifactId>
       <scope>runtime</scope>
     </dependency>
     <dependency>

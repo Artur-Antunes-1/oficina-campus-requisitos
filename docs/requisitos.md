@@ -24,8 +24,11 @@ Como organizadora, quero manter fichas de oficinas para apresentar propostas de 
 | Apresentação | Obrigatório. 1 a 2000 caracteres. |
 | Modalidade | Obrigatório. Opções: Presencial, Online, Híbrida. |
 | Duração em minutos | Obrigatório. Inteiro de 1 a 480. |
+| Categoria | Opcional. Arte e cultura, Bem-estar, Ciência, Comunicação, Educação, Empreendedorismo, Sustentabilidade ou Tecnologia. |
 
 O estado inicial é **ATIVO**. Depois de arquivada, continua disponível para consulta. Para editar, restaure a ficha; os dados são mantidos.
+Oficinas com publicação ativa aparecem no portal e no catálogo em PDF da sua categoria.
+As publicadas com a categoria em branco entram no PDF **Sem categoria**.
 
 ### Manifestações de interesse (`interesses`)
 

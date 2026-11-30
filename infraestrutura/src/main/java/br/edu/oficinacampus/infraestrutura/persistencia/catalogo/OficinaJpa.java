@@ -14,6 +14,8 @@ public class OficinaJpa extends FichaJpa {
  public String modalidade;
  @Column(name="duracao",nullable=false)
  public Integer duracao;
+ @Column(name="categoria",length=80)
+ public String categoria;
 
     public OficinaJpa() { }
 }

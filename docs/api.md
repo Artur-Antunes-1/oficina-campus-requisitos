@@ -12,8 +12,12 @@ Base: `http://127.0.0.1:8080/api`. JSON em UTF-8. O servidor padrão é local, s
 | `POST /registros/{modulo}/{id}/arquivar` | Arquiva sem excluir os dados |
 | `POST /registros/{modulo}/{id}/restaurar` | Restaura conforme a política do módulo |
 | `GET /historico` | Até 100 alterações desta execução, em memória |
+| `GET /portal/oficinas` | Oficinas publicadas, com categoria opcional |
+| `GET /portal/oficinas/catalogos.zip` | ZIP com um PDF por categoria publicada |
 
-Conteúdos também aceitam as ações `publicar` e `ocultar`; `GET /public/conteudo` retorna somente os visíveis.
+Oficinas e conteúdos aceitam as ações `publicar` e `ocultar`. `GET /public/conteudo` retorna os conteúdos visíveis.
+No ZIP, o modo padrão é `paralelo`. Use `?modo=sequencial` para executar a comparação.
+`Server-Timing` registra o tempo de cada etapa em milissegundos e `X-Catalogo-Threads` informa o número de threads disponíveis para aquele lote.
 
 ## Exemplo: criar oficina
 
@@ -26,7 +30,8 @@ Content-Type: application/json
     "titulo": "Introdução à lógica de programação",
     "apresentacao": "Uma oficina prática de primeiros passos.",
     "modalidade": "Presencial",
-    "duracao": 120
+    "duracao": 120,
+    "categoria": "Tecnologia"
   }
 }
 ```

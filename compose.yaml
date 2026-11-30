@@ -1,0 +1,69 @@
+services:
+  api:
+    build: .
+    image: oficina-campus-parte-2:local
+    environment: &app-env
+      SPRING_PROFILES_ACTIVE: distribuido
+      SERVER_ADDRESS: 0.0.0.0
+      CAMPUS_CATALOGO_PDF_PARALELISMO: ${FCCPD_PDF_THREADS:-4}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/oficina
+      SPRING_DATASOURCE_USERNAME: campus
+      SPRING_DATASOURCE_PASSWORD: ${FCCPD_DB_PASSWORD:-campus-local}
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_USERNAME: campus
+      SPRING_RABBITMQ_PASSWORD: ${FCCPD_RABBIT_PASSWORD:-campus-fila-local}
+    ports:
+      - "127.0.0.1:${FCCPD_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "bash", "-c", "echo >/dev/tcp/127.0.0.1/8080"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  worker:
+    image: oficina-campus-parte-2:local
+    pull_policy: never
+    environment:
+      <<: *app-env
+      SPRING_PROFILES_ACTIVE: distribuido,worker
+    depends_on:
+      api:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: oficina
+      POSTGRES_USER: campus
+      POSTGRES_PASSWORD: ${FCCPD_DB_PASSWORD:-campus-local}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "campus", "-d", "oficina"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  rabbitmq:
+    image: rabbitmq:4.2-alpine
+    hostname: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: campus
+      RABBITMQ_DEFAULT_PASS: ${FCCPD_RABBIT_PASSWORD:-campus-fila-local}
+    volumes:
+      - rabbitmq:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  postgres:
+  rabbitmq:

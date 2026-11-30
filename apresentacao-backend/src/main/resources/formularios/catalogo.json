@@ -50,6 +50,25 @@
         "required": true,
         "options": [],
         "hint": ""
+      },
+      {
+        "key": "categoria",
+        "label": "Categoria",
+        "kind": "select",
+        "min": 1,
+        "max": 80,
+        "required": false,
+        "options": [
+          "Arte e cultura",
+          "Bem-estar",
+          "Ciência",
+          "Comunicação",
+          "Educação",
+          "Empreendedorismo",
+          "Sustentabilidade",
+          "Tecnologia"
+        ],
+        "hint": "Usada para organizar os catálogos em PDF."
       }
     ],
     "seeds": [
@@ -57,24 +76,27 @@
         "titulo": "Introdução à programação criativa",
         "apresentacao": "Explore lógica e criatividade construindo pequenas experiências interativas.",
         "modalidade": "Presencial",
-        "duracao": 120
+        "duracao": 120,
+        "categoria": "Tecnologia"
       },
       {
         "titulo": "Dados que contam histórias",
         "apresentacao": "Transforme números em visualizações e descubra como comunicar descobertas.",
         "modalidade": "Online",
-        "duracao": 90
+        "duracao": 90,
+        "categoria": "Ciência"
       },
       {
         "titulo": "Design para o cotidiano",
         "apresentacao": "Observe desafios reais e crie soluções simples com ferramentas de design.",
         "modalidade": "Híbrida",
-        "duracao": 180
+        "duracao": 180,
+        "categoria": "Arte e cultura"
       }
     ],
     "story": "Como organizadora, quero manter fichas de oficinas para apresentar propostas de aprendizagem com informações claras.",
     "activity": "Preparar a base",
-    "policy": "padrao"
+    "policy": "oficina"
   },
   {
     "id": "interesses",

@@ -21,8 +21,8 @@ function canEdit(m,r){return m.policy==='operacao'||r.estado!=='ARQUIVADO';}
 function transition(m,r,action){
  if(action==='arquivar'&&r.estado!=='ARQUIVADO')return 'ARQUIVADO';
  if(action==='restaurar'&&r.estado==='ARQUIVADO')return initial(m);
- if(m.policy==='conteudo'&&action==='publicar'&&r.estado==='OCULTO')return 'VISIVEL';
- if(m.policy==='conteudo'&&action==='ocultar'&&r.estado==='VISIVEL')return 'OCULTO';
+ if((m.policy==='conteudo'||m.policy==='oficina')&&action==='publicar'&&r.estado===initial(m))return 'VISIVEL';
+ if((m.policy==='conteudo'||m.policy==='oficina')&&action==='ocultar'&&r.estado==='VISIVEL')return initial(m);
  fail('A ação não é permitida no estado atual.',409);
 }
 const Core={validate,initial,canEdit,transition,fail};

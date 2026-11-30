@@ -1,28 +1,34 @@
-/** Interface real -> REST -> JPA/H2 em arquivo -> consulta após reiniciar o Java. */
+/** Exercita a interface e a persistência no perfil local ou no Compose de teste. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
 const net = require('node:net');
-const { spawn } = require('node:child_process');
+const { execFile, spawn } = require('node:child_process');
 const { once } = require('node:events');
+const { promisify } = require('node:util');
 const { chromium } = require('playwright');
 
 const root = path.resolve(__dirname, '..');
 const option = name => { const i = process.argv.indexOf(name); return i < 0 ? null : process.argv[i + 1]; };
 const owner = option('--owner');
+const projeto = option('--projeto');
+const porta = option('--porta') || process.env.FCCPD_PORT || '8080';
+assert.ok(!projeto || /^[a-z0-9][a-z0-9_-]*$/.test(projeto), 'Informe o nome de um projeto Compose de teste.');
+assert.ok(/^\d+$/.test(porta) && Number(porta) >= 1 && Number(porta) <= 65535, 'Informe uma porta válida.');
 const all = fs.readdirSync(path.join(root, 'apresentacao-backend/src/main/resources/formularios'))
   .filter(f => f.endsWith('.json')).flatMap(f => JSON.parse(fs.readFileSync(path.join(root, 'apresentacao-backend/src/main/resources/formularios', f), 'utf8')));
 const modules = all.filter(m => !owner || m.owner === Number(owner));
 assert.ok(modules.length, 'O integrante selecionado não existe neste recorte.');
-const output = path.join(root, 'apresentacao-backend/target/e2e');
+const output = path.join(root, 'apresentacao-backend/target', projeto ? 'e2e-distribuido' : 'e2e');
 fs.mkdirSync(output, { recursive: true });
-const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'oficina-campus-e2e-'));
 const jar = path.join(root, 'apresentacao-backend/target/oficina-campus.jar');
-assert.ok(fs.existsSync(jar), 'Execute mvn verify antes do teste E2E.');
+const java = process.env.CAMPUS_JAVA_EXECUTABLE || 'java';
+assert.ok(projeto || fs.existsSync(jar), 'Execute mvn verify antes do teste E2E.');
+const temp = projeto ? null : fs.mkdtempSync(path.join(os.tmpdir(), 'oficina-campus-e2e-'));
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 let server, browser, base, log;
-const results = { edition: 'grupo', browser: null, flows: [], restart: false, errors: [] };
+const results = { edition: 'grupo', ambiente: projeto ? 'compose' : 'h2', browser: null, flows: [], restart: false, errors: [] };
 
 async function request(url, method = 'GET', body) {
   const response = await fetch(base + url, { method, headers: { 'Content-Type': 'application/json' }, ...(body ? { body: JSON.stringify(body) } : {}) });
@@ -38,9 +44,13 @@ async function start(selectedJar, suffix) {
   await new Promise(resolve => listener.close(resolve));
   base = `http://127.0.0.1:${port}`;
   log = fs.openSync(path.join(output, `servidor-${suffix}.log`), 'w');
-  server = spawn('java', ['-jar', selectedJar, `--server.port=${port}`, `--spring.datasource.url=jdbc:h2:file:${path.join(temp, 'campus')};DB_CLOSE_ON_EXIT=FALSE`], { cwd: root, stdio: ['ignore', log, log] });
+  server = spawn(java, ['-jar', selectedJar, `--server.port=${port}`, `--spring.datasource.url=jdbc:h2:file:${path.join(temp, 'campus')};DB_CLOSE_ON_EXIT=FALSE`], { cwd: root, stdio: ['ignore', log, log] });
+  await esperarApi(suffix);
+}
+
+async function esperarApi(suffix) {
   for (let i = 0; i < 180; i++) {
-    if (server.exitCode !== null) throw Error(`Servidor encerrou: consulte servidor-${suffix}.log`);
+    if (server && server.exitCode !== null) throw Error(`Servidor encerrou. Consulte servidor-${suffix}.log.`);
     try { if ((await fetch(base + '/api/meta')).ok) return; } catch { }
     await delay(500);
   }
@@ -59,8 +69,19 @@ async function stop() {
   if (log !== undefined) { fs.closeSync(log); log = undefined; }
 }
 
+async function esperarVisibilidade(rota, id, visivel) {
+  for (let i = 0; i < 80; i++) {
+    if ((await request(rota)).some(r => r.id === id) === visivel) return;
+    await delay(250);
+  }
+  throw Error(`A visibilidade de ${id} em ${rota} deveria ser ${visivel}.`);
+}
+
 async function run() {
-  await start(jar, 'aplicacao');
+  if (projeto) {
+    base = `http://127.0.0.1:${porta}`;
+    await esperarApi();
+  } else await start(jar, 'aplicacao');
 
   browser = await chromium.launch({ headless: true, ...(process.env.CAMPUS_CHROMIUM_EXECUTABLE ? { executablePath: process.env.CAMPUS_CHROMIUM_EXECUTABLE } : {}), args: ['--no-sandbox'] });
   results.browser = browser.version();
@@ -134,12 +155,24 @@ async function run() {
     await closed();
     assert.equal(row.dados[editable.key], updated);
 
-    if (m.policy === 'conteudo') {
+    const rotaPublica = { oficina: '/api/portal/oficinas', conteudo: '/api/public/conteudo' }[m.policy];
+    if (rotaPublica) {
       row = await transition(m, row, 'publicar');
-      assert.ok((await request('/api/public/conteudo')).some(r => r.id === row.id));
+      await esperarVisibilidade(rotaPublica, row.id, true);
+      if (m.policy === 'oficina') {
+        await route('portal');
+        await page.locator('#oficinas-publicadas').getByRole('heading', { name: updated, exact: true }).waitFor();
+        const downloadPronto = page.waitForEvent('download');
+        await page.getByRole('link', { name: 'Baixar PDFs por categoria' }).click();
+        const download = await downloadPronto;
+        assert.equal(download.suggestedFilename(), 'catalogos-oficina-campus.zip');
+        assert.equal(await download.failure(), null);
+        await route(m.id);
+      }
       row = await transition(m, row, 'ocultar');
-      assert.ok(!(await request('/api/public/conteudo')).some(r => r.id === row.id));
+      await esperarVisibilidade(rotaPublica, row.id, false);
       row = await transition(m, row, 'publicar');
+      await esperarVisibilidade(rotaPublica, row.id, true);
     }
     row = await transition(m, row, 'arquivar');
     assert.equal(row.estado, 'ARQUIVADO');
@@ -156,10 +189,11 @@ async function run() {
     } else await page.locator('#drawer [data-action="close"]').click();
     row = await transition(m, row, 'restaurar');
     assert.equal(row.estado, m.policy === 'conteudo' ? 'OCULTO' : 'ATIVO');
+    if (rotaPublica) await esperarVisibilidade(rotaPublica, row.id, false);
     assert.deepEqual(await request(`/api/registros/${m.id}/${row.id}`), row);
     saved.push(row);
-    results.flows.push({ module: m.id, create: true, edit: true, archive: true, restore: true, publication: m.policy === 'conteudo' ? true : null });
-    console.log(`PASS ${m.id}: tela -> REST -> ORM; edição, arquivamento e restauração${m.policy === 'conteudo' ? ', publicação/ocultação' : ''}.`);
+    results.flows.push({ module: m.id, create: true, edit: true, archive: true, restore: true, publication: rotaPublica ? true : null });
+    console.log(`PASS ${m.id}: tela -> REST -> ORM; edição, arquivamento e restauração${rotaPublica ? ', publicação/ocultação' : ''}.`);
   }
 
   await page.evaluate(() => { location.hash = 'dominio'; });
@@ -174,8 +208,13 @@ async function run() {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({ path: path.join(output, 'roteiro-mobile.png'), fullPage: true });
   await browser.close(); browser = null;
-  await stop();
-  await start(jar, 'reiniciado');
+  if (projeto) {
+    await promisify(execFile)('docker', ['compose', '-p', projeto, 'restart', 'api'], { cwd: root, timeout: 60000 });
+    await esperarApi();
+  } else {
+    await stop();
+    await start(jar, 'reiniciado');
+  }
   for (const row of saved) assert.deepEqual(await request(`/api/registros/${row.modulo}/${row.id}`), row);
   results.restart = true;
   assert.deepEqual(results.errors, []);
@@ -186,5 +225,5 @@ run().catch(error => { results.errors.push(error.stack); console.error(error); p
   if (browser) await browser.close();
   await stop();
   fs.writeFileSync(path.join(output, 'resultados.json'), JSON.stringify(results, null, 2) + '\n');
-  fs.rmSync(temp, { recursive: true, force: true });
+  if (temp) fs.rmSync(temp, { recursive: true, force: true });
 });

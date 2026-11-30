@@ -17,6 +17,13 @@ public interface PoliticaCiclo {
     class Operacao extends Padrao {
         public boolean podeEditar(Estado estado) { return true; }
     }
+    class PublicacaoOficina extends Padrao {
+        public Estado transitar(Estado estado, String acao) {
+            if ("publicar".equals(acao) && estado == Estado.ATIVO) return Estado.VISIVEL;
+            if ("ocultar".equals(acao) && estado == Estado.VISIVEL) return Estado.ATIVO;
+            return super.transitar(estado, acao);
+        }
+    }
     class Conteudo extends Padrao {
         public Estado inicial() { return Estado.OCULTO; }
         public Estado transitar(Estado estado, String acao) {
