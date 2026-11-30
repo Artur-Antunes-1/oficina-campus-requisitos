@@ -103,6 +103,7 @@ fica em [oficina-campus.cml](oficina-campus.cml).
 | [FCCPD · Parte 2](docs/fccpd.md) | Relatório final com os seis critérios |
 | [Roteiro de demonstração](docs/roteiro-demonstracao-fccpd.md) | Queda e recuperação do worker, conflito de versão e benchmark |
 | [Desenvolvimento e apoio de IA](docs/interacoes/desenvolvimento.md) | Relato do processo e das ferramentas utilizadas |
+| [Declaração de uso de IA](docs/DECLARACAO_IA.pdf) | Registro de usos por integrante e evidências da Parte 2 |
 
 ## Testes
 
